@@ -1,0 +1,3887 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Financial Dashboard | AI Budget Planner</title>
+
+
+<link rel="stylesheet"    href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard-theme.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* =========================================================
+   OPTION 1 — PREMIUM DARK FINTECH
+   STEP 33 — AI INVESTMENT SUGGESTIONS
+   Visual-only enhancement. Existing AI logic preserved.
+   ========================================================= */
+
+.ai-advisor {
+    position: relative;
+    overflow: hidden;
+    padding: 30px !important;
+    border-radius: 28px !important;
+
+    background:
+        radial-gradient(circle at 100% 0%,
+            rgba(124,58,237,.16), transparent 34%),
+        radial-gradient(circle at 0% 100%,
+            rgba(59,130,246,.10), transparent 32%),
+        linear-gradient(145deg,
+            rgba(15,20,48,.98),
+            rgba(5,10,27,.99)) !important;
+
+    border: 1px solid rgba(129,140,248,.20) !important;
+
+    box-shadow:
+        0 30px 75px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+
+/* AI header */
+.ai-advisor .advisor-header {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    margin-bottom: 22px;
+}
+
+.ai-advisor .advisor-icon {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(79,70,229,.92),
+            rgba(124,58,237,.92));
+
+    border: 1px solid rgba(165,180,252,.24);
+
+    box-shadow:
+        0 0 30px rgba(99,102,241,.18),
+        inset 0 1px 0 rgba(255,255,255,.12);
+
+    font-size: 28px;
+}
+
+.ai-advisor .section-label {
+    color: #a5b4fc !important;
+
+    font-size: 9px !important;
+    font-weight: 900 !important;
+
+    letter-spacing: .16em !important;
+}
+
+.ai-advisor h2 {
+    margin: 5px 0 5px !important;
+
+    color: #ffffff !important;
+
+    font-size: 25px !important;
+    font-weight: 900 !important;
+
+    letter-spacing: -.7px !important;
+}
+
+.ai-advisor .advisor-header p:not(.section-label) {
+    margin: 0 !important;
+
+    color: #8fa0b5 !important;
+
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+}
+
+/* AI response box */
+.ai-advisor .ai-advice-content {
+    position: relative;
+    z-index: 2;
+
+    min-height: 86px;
+
+    padding: 21px 23px !important;
+
+    display: flex;
+    align-items: center;
+
+    border-radius: 19px !important;
+
+    background:
+        linear-gradient(135deg,
+            rgba(20,28,61,.78),
+            rgba(5,12,29,.86)) !important;
+
+    border: 1px solid rgba(129,140,248,.14) !important;
+
+    border-left: 3px solid #818cf8 !important;
+
+    color: #dbe4f0 !important;
+
+    font-size: 12px !important;
+    line-height: 1.8 !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.025),
+        0 14px 35px rgba(0,0,0,.18);
+
+    white-space: pre-line;
+}
+
+.ai-advisor .ai-advice-content::before {
+    content: "AI INSIGHT";
+
+    position: absolute;
+
+    top: -10px;
+    left: 18px;
+
+    padding: 4px 9px;
+
+    border-radius: 999px;
+
+    background: #111936;
+
+    border: 1px solid rgba(129,140,248,.20);
+
+    color: #a5b4fc;
+
+    font-size: 7px;
+    font-weight: 900;
+
+    letter-spacing: .12em;
+}
+
+/* Soft AI glow */
+.ai-advisor::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -165px;
+    bottom: -165px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(124,58,237,.13),
+            transparent 68%);
+
+    pointer-events: none;
+}
+
+/* Loading state */
+.ai-advisor .ai-advice-content:empty {
+    opacity: .7;
+}
+
+/* Desktop layout */
+@media (min-width: 901px) {
+    .ai-advisor .advisor-header {
+        min-height: 64px;
+    }
+}
+</style>
+
+<style>
+/* STEP 33 — PREMIUM DARK FINTECH — AI INVESTMENT SUGGESTIONS */
+.investment-section{position:relative;overflow:hidden;padding:32px!important;border-radius:30px!important;background:radial-gradient(circle at 88% 8%,rgba(16,185,129,.13),transparent 30%),radial-gradient(circle at 8% 92%,rgba(59,130,246,.10),transparent 28%),linear-gradient(145deg,rgba(14,22,47,.99),rgba(5,10,27,.99))!important;border:1px solid rgba(99,102,241,.20)!important;box-shadow:0 32px 80px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.045)!important}
+.investment-section:before{content:"";position:absolute;width:360px;height:360px;right:-180px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.13),transparent 68%);pointer-events:none}
+.investment-section:after{content:"SMART MONEY";position:absolute;right:30px;bottom:22px;color:rgba(165,180,252,.035);font-size:58px;font-weight:900;letter-spacing:.08em;pointer-events:none}
+.investment-header{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:25px;margin-bottom:25px!important}
+.investment-header .section-label{color:#a5b4fc!important;font-size:9px!important;font-weight:900!important;letter-spacing:.18em!important}
+.investment-header h2{margin:6px 0!important;color:#fff!important;font-size:27px!important;font-weight:900!important;letter-spacing:-.8px!important}
+.investment-header p:not(.section-label){color:#8fa0b5!important;font-size:11px!important;line-height:1.7!important;margin:0!important}
+.investment-section .ai-badge{flex:0 0 auto;margin-top:5px;padding:8px 13px!important;border-radius:999px!important;background:linear-gradient(135deg,rgba(79,70,229,.28),rgba(16,185,129,.16))!important;border:1px solid rgba(129,140,248,.28)!important;color:#c7d2fe!important;font-size:8px!important;font-weight:900!important;letter-spacing:.13em!important;text-transform:uppercase;box-shadow:0 0 24px rgba(99,102,241,.10)}
+.investment-options{position:relative;z-index:3;display:grid!important;grid-template-columns:repeat(4,1fr);gap:10px!important;padding:8px!important;margin-bottom:16px!important;border-radius:17px!important;background:rgba(4,9,24,.72)!important;border:1px solid rgba(129,140,248,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.investment-option{min-height:46px;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#8493aa!important;font-size:10px!important;font-weight:800!important;cursor:pointer;transition:all .22s ease}
+.investment-option:hover{color:#e2e8f0!important;background:rgba(99,102,241,.08)!important;transform:translateY(-1px)}
+.investment-option.active{color:#fff!important;background:linear-gradient(135deg,rgba(79,70,229,.86),rgba(124,58,237,.82))!important;border-color:rgba(165,180,252,.22)!important;box-shadow:0 10px 28px rgba(79,70,229,.20),inset 0 1px 0 rgba(255,255,255,.10)}
+.investment-option-info{position:relative;z-index:2;padding:22px 24px!important;margin-bottom:16px!important;border-radius:20px!important;background:linear-gradient(135deg,rgba(20,30,62,.82),rgba(7,13,31,.92))!important;border:1px solid rgba(129,140,248,.15)!important;border-left:3px solid #818cf8!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 16px 38px rgba(0,0,0,.18)}
+.investment-option-info h3{margin:0 0 7px!important;color:#fff!important;font-size:18px!important;font-weight:900!important}
+.investment-option-info>p{margin:0 0 15px!important;max-width:760px;color:#9aa9bc!important;font-size:11px!important;line-height:1.75!important}
+.investment-details{display:grid!important;grid-template-columns:repeat(3,1fr);gap:9px!important}
+.investment-details span{padding:10px 12px!important;border-radius:11px!important;background:rgba(255,255,255,.025)!important;border:1px solid rgba(148,163,184,.09)!important;color:#8291a7!important;font-size:9px!important}
+.investment-details strong{color:#dbe4f0!important}
+.investment-allocation{position:relative;z-index:2;padding:22px!important;margin-bottom:16px!important;border-radius:21px!important;background:linear-gradient(135deg,rgba(9,18,39,.90),rgba(15,24,49,.76))!important;border:1px solid rgba(16,185,129,.13)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.investment-allocation h3{margin:0 0 5px!important;color:#f8fafc!important;font-size:15px!important;font-weight:900!important}
+.investment-allocation .allocation-note{margin:0 0 17px!important;color:#718197!important;font-size:9px!important;line-height:1.6!important}
+.allocation-grid{display:grid!important;grid-template-columns:repeat(4,1fr);gap:10px!important}
+.allocation-card{min-height:78px;padding:14px!important;display:flex!important;flex-direction:column;justify-content:space-between;border-radius:15px!important;background:linear-gradient(145deg,rgba(21,31,60,.88),rgba(8,14,31,.90))!important;border:1px solid rgba(129,140,248,.11)!important;transition:transform .22s ease,border-color .22s ease}
+.allocation-card:hover{transform:translateY(-3px);border-color:rgba(129,140,248,.27)!important}
+.allocation-card span{color:#8796aa!important;font-size:9px!important;line-height:1.4!important}.allocation-card strong{color:#fff!important;font-size:22px!important;font-weight:900!important}
+.investment-note{position:relative;z-index:2;padding:12px 15px!important;margin-bottom:17px!important;border-radius:13px!important;background:rgba(245,158,11,.045)!important;border:1px solid rgba(245,158,11,.12)!important;color:#9d927a!important;font-size:9px!important;line-height:1.65!important}
+.investment-grid{position:relative;z-index:2;display:grid!important;grid-template-columns:repeat(4,1fr);gap:12px!important;margin-top:17px!important}
+.investment-card{position:relative;overflow:hidden;min-height:255px;padding:20px!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(18,27,56,.92),rgba(7,13,30,.97))!important;border:1px solid rgba(129,140,248,.12)!important;box-shadow:0 16px 38px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.025);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.investment-card:before{content:"";position:absolute;width:100px;height:100px;right:-45px;top:-45px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.14),transparent 68%);pointer-events:none}
+.investment-card:hover{transform:translateY(-5px);border-color:rgba(129,140,248,.28)!important;box-shadow:0 24px 48px rgba(0,0,0,.28),0 0 30px rgba(99,102,241,.06)}
+.investment-icon{width:48px!important;height:48px!important;margin-bottom:15px!important;display:flex!important;align-items:center;justify-content:center;border-radius:14px!important;background:linear-gradient(145deg,rgba(79,70,229,.22),rgba(16,185,129,.10))!important;border:1px solid rgba(129,140,248,.16)!important;font-size:22px!important}
+.investment-content h3{margin:0 0 7px!important;color:#fff!important;font-size:16px!important;font-weight:900!important}.investment-tag{display:inline-block;margin-bottom:11px!important;padding:5px 8px!important;border-radius:999px!important;background:rgba(99,102,241,.09)!important;border:1px solid rgba(129,140,248,.12)!important;color:#a5b4fc!important;font-size:7px!important;font-weight:900!important;letter-spacing:.11em!important;text-transform:uppercase}.investment-content>p{min-height:62px;margin:0 0 13px!important;color:#8290a4!important;font-size:9.5px!important;line-height:1.7!important}.investment-suggestion{padding:11px 12px!important;border-radius:12px!important;background:rgba(255,255,255,.025)!important;border:1px solid rgba(148,163,184,.08)!important}.investment-suggestion strong{display:block;margin-bottom:4px!important;color:#dbe4f0!important;font-size:8px!important;font-weight:900!important}.investment-suggestion span{color:#748298!important;font-size:8.5px!important;line-height:1.5!important}
+.ai-investment-result{position:relative;z-index:2;display:flex!important;align-items:center;gap:16px!important;margin-top:17px!important;padding:20px 22px!important;border-radius:20px!important;background:radial-gradient(circle at 100% 0%,rgba(16,185,129,.10),transparent 32%),linear-gradient(135deg,rgba(27,30,68,.90),rgba(7,13,31,.96))!important;border:1px solid rgba(129,140,248,.18)!important;box-shadow:0 18px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035)}
+.ai-result-icon{width:50px!important;height:50px!important;flex:0 0 50px;display:flex!important;align-items:center;justify-content:center;border-radius:15px!important;background:linear-gradient(145deg,rgba(124,58,237,.85),rgba(16,185,129,.55))!important;border:1px solid rgba(165,180,252,.20)!important;box-shadow:0 0 28px rgba(124,58,237,.13);font-size:21px!important}.ai-investment-result h3{margin:0 0 5px!important;color:#fff!important;font-size:14px!important;font-weight:900!important}.ai-investment-result p{margin:0!important;color:#9ba8ba!important;font-size:10px!important;line-height:1.7!important}
+</style>
+
+
+
+<style>
+/* =========================================================
+   AI FINANCIAL ADVISOR — PREMIUM AI PANEL
+   Visual enhancement only.
+   Existing /get_advice logic remains unchanged.
+   ========================================================= */
+
+.ai-advisor {
+    position: relative;
+    overflow: hidden;
+    padding: 30px !important;
+    border-radius: 28px !important;
+    background:
+        radial-gradient(circle at 92% 5%, rgba(124,58,237,.18), transparent 30%),
+        radial-gradient(circle at 3% 96%, rgba(59,130,246,.12), transparent 32%),
+        linear-gradient(145deg, rgba(14,21,48,.99), rgba(4,9,24,.99)) !important;
+    border: 1px solid rgba(129,140,248,.22) !important;
+    box-shadow:
+        0 30px 75px rgba(0,0,0,.40),
+        inset 0 1px 0 rgba(255,255,255,.05),
+        0 0 45px rgba(79,70,229,.045) !important;
+}
+
+.ai-advisor::before {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: -190px;
+    top: -190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,.16), transparent 68%);
+    pointer-events: none;
+}
+
+.ai-advisor::after {
+    content: "AI";
+    position: absolute;
+    right: 30px;
+    bottom: -20px;
+    color: rgba(165,180,252,.035);
+    font-size: 100px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: .05em;
+    pointer-events: none;
+}
+
+.ai-advisor .advisor-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px !important;
+}
+
+.ai-advisor .advisor-icon {
+    width: 64px !important;
+    height: 64px !important;
+    flex: 0 0 64px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 19px !important;
+    background:
+        linear-gradient(145deg, rgba(79,70,229,.95), rgba(124,58,237,.90)) !important;
+    border: 1px solid rgba(196,181,253,.28) !important;
+    box-shadow:
+        0 0 32px rgba(99,102,241,.22),
+        inset 0 1px 0 rgba(255,255,255,.13) !important;
+    font-size: 29px !important;
+}
+
+.ai-advisor .advisor-title {
+    flex: 1;
+}
+
+.ai-advisor .advisor-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ai-advisor .section-label {
+    margin: 0 !important;
+    color: #a5b4fc !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: .18em !important;
+}
+
+.ai-advisor .advisor-live {
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(16,185,129,.08);
+    border: 1px solid rgba(16,185,129,.18);
+    color: #6ee7b7;
+    font-size: 7px;
+    font-weight: 900;
+    letter-spacing: .12em;
+}
+
+.ai-advisor h2 {
+    margin: 6px 0 5px !important;
+    color: #ffffff !important;
+    font-size: 27px !important;
+    font-weight: 900 !important;
+    letter-spacing: -.8px !important;
+}
+
+.ai-advisor .advisor-header p:not(.section-label) {
+    margin: 0 !important;
+    color: #91a0b5 !important;
+    font-size: 11px !important;
+    line-height: 1.65 !important;
+}
+
+.ai-advisor .advisor-insight-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 16px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    background: rgba(99,102,241,.055);
+    border: 1px solid rgba(129,140,248,.11);
+}
+
+.ai-advisor .insight-dot {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(124,58,237,.16);
+    color: #c4b5fd;
+    font-size: 14px;
+}
+
+.ai-advisor .advisor-insight-bar strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #dbe4f0;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .04em;
+}
+
+.ai-advisor .advisor-insight-bar span {
+    color: #718198;
+    font-size: 8.5px;
+}
+
+.ai-advisor .ai-advice-content {
+    position: relative;
+    z-index: 2;
+    min-height: 92px;
+    padding: 23px 24px 23px 25px !important;
+    display: flex;
+    align-items: center;
+    border-radius: 20px !important;
+    background:
+        linear-gradient(135deg, rgba(20,29,62,.84), rgba(5,11,29,.94)) !important;
+    border: 1px solid rgba(129,140,248,.16) !important;
+    border-left: 3px solid #818cf8 !important;
+    color: #dce6f3 !important;
+    font-size: 12px !important;
+    line-height: 1.85 !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.025),
+        0 18px 40px rgba(0,0,0,.20) !important;
+    white-space: pre-line;
+}
+
+.ai-advisor .ai-advice-content::before {
+    content: "AI INSIGHT";
+    position: absolute;
+    top: -10px;
+    left: 18px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #101832;
+    border: 1px solid rgba(129,140,248,.20);
+    color: #a5b4fc;
+    font-size: 7px;
+    font-weight: 900;
+    letter-spacing: .12em;
+}
+
+.ai-advisor .ai-advice-content:empty {
+    opacity: .7;
+}
+
+.ai-advisor .advisor-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: #64748b;
+    font-size: 8px;
+    letter-spacing: .02em;
+}
+
+.ai-advisor .advisor-footer span:first-child {
+    color: #718096;
+}
+
+@media (min-width: 901px) {
+    .ai-advisor .advisor-header {
+        min-height: 64px;
+    }
+}
+</style>
+
+
+
+<style>
+/* =========================================================
+   SAVINGS GOAL — PREMIUM FUTURISTIC FINTECH PANEL
+   Visual enhancement only. Existing IDs and logic preserved.
+   ========================================================= */
+
+.premium-savings-goal {
+    position: relative;
+    overflow: hidden;
+    padding: 30px !important;
+    border-radius: 28px !important;
+    background:
+        radial-gradient(circle at 88% 8%, rgba(34,211,238,.13), transparent 28%),
+        radial-gradient(circle at 8% 92%, rgba(59,130,246,.11), transparent 30%),
+        linear-gradient(145deg, rgba(10,22,43,.98), rgba(4,10,26,.99)) !important;
+    border: 1px solid rgba(56,189,248,.18) !important;
+    box-shadow:
+        0 30px 75px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(255,255,255,.045),
+        0 0 45px rgba(14,165,233,.035) !important;
+}
+
+.premium-savings-goal::before {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    right: -190px;
+    top: -210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34,211,238,.13), transparent 68%);
+    pointer-events: none;
+}
+
+.premium-savings-goal::after {
+    content: "GOAL";
+    position: absolute;
+    right: 28px;
+    bottom: -24px;
+    color: rgba(103,232,249,.025);
+    font-size: 94px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: .05em;
+    pointer-events: none;
+}
+
+.savings-goal-glow {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    left: -110px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,.10), transparent 70%);
+    pointer-events: none;
+}
+
+.savings-goal-heading {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 22px !important;
+    align-items: flex-start !important;
+}
+
+.savings-goal-heading h2 {
+    margin-bottom: 5px !important;
+    color: #ffffff !important;
+    font-size: 27px !important;
+    font-weight: 900 !important;
+    letter-spacing: -.8px !important;
+}
+
+.savings-goal-subtitle {
+    margin: 0 !important;
+    color: #8291a7 !important;
+    font-size: 10px !important;
+    line-height: 1.6 !important;
+}
+
+.goal-status-badge {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(34,211,238,.055);
+    border: 1px solid rgba(34,211,238,.16);
+    color: #67e8f9;
+    font-size: 7px;
+    font-weight: 900;
+    letter-spacing: .13em;
+    white-space: nowrap;
+}
+
+.goal-status-badge span {
+    font-size: 8px;
+    margin-right: 4px;
+    text-shadow: 0 0 10px rgba(34,211,238,.8);
+}
+
+.premium-goal-info {
+    position: relative;
+    z-index: 2;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 0 !important;
+}
+
+.premium-goal-info .goal-metric {
+    position: relative;
+    overflow: hidden;
+    min-height: 104px;
+    padding: 18px 19px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 18px !important;
+    background:
+        linear-gradient(145deg, rgba(18,32,58,.88), rgba(7,15,34,.92)) !important;
+    border: 1px solid rgba(148,163,184,.105) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.025),
+        0 14px 32px rgba(0,0,0,.17) !important;
+}
+
+.premium-goal-info .goal-metric::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -45px;
+    bottom: -55px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.premium-goal-info .goal-metric span {
+    margin-bottom: 7px;
+    color: #75859c !important;
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.premium-goal-info .goal-metric strong {
+    color: #f5f9ff !important;
+    font-size: 24px !important;
+    line-height: 1.1 !important;
+    font-weight: 900 !important;
+    letter-spacing: -.6px !important;
+}
+
+.premium-goal-info .goal-metric small {
+    margin-top: 6px;
+    color: #52627a;
+    font-size: 8px;
+}
+
+.premium-goal-info .goal-target {
+    border-top: 2px solid rgba(59,130,246,.55) !important;
+}
+
+.premium-goal-info .goal-current {
+    border-top: 2px solid rgba(34,211,238,.55) !important;
+}
+
+.premium-goal-info .goal-remaining {
+    border-top: 2px solid rgba(168,85,247,.55) !important;
+}
+
+.premium-goal-info .goal-target::after {
+    background: radial-gradient(circle, rgba(59,130,246,.10), transparent 70%);
+}
+
+.premium-goal-info .goal-current::after {
+    background: radial-gradient(circle, rgba(34,211,238,.10), transparent 70%);
+}
+
+.premium-goal-info .goal-remaining::after {
+    background: radial-gradient(circle, rgba(168,85,247,.10), transparent 70%);
+}
+
+.savings-progress-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 23px;
+    margin-bottom: 10px;
+}
+
+.savings-progress-header h3 {
+    margin: 0 !important;
+    color: #dbe6f4 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .04em;
+}
+
+.savings-progress-header strong {
+    color: #67e8f9;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.premium-savings-progress {
+    position: relative;
+    z-index: 2;
+    height: 12px !important;
+    overflow: hidden;
+    margin: 0 !important;
+    padding: 3px;
+    border-radius: 999px !important;
+    background: rgba(15,27,51,.92) !important;
+    border: 1px solid rgba(100,116,139,.15);
+    box-shadow: inset 0 2px 7px rgba(0,0,0,.35);
+}
+
+.premium-savings-progress .savings-progress-bar {
+    height: 100% !important;
+    min-width: 0;
+    border-radius: 999px !important;
+    background:
+        linear-gradient(90deg, #2563eb, #06b6d4, #22d3ee) !important;
+    box-shadow:
+        0 0 16px rgba(34,211,238,.30),
+        inset 0 1px 0 rgba(255,255,255,.25) !important;
+    transition: width .7s ease;
+}
+
+.savings-goal-dashboard #savingsPercentage {
+    display: none !important;
+}
+
+.savings-goal-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    color: #596981;
+    font-size: 8px;
+}
+
+.savings-goal-footer span:first-child {
+    color: #6b819b;
+}
+
+@media (min-width: 901px) {
+    .premium-goal-info .goal-metric:hover {
+        transform: translateY(-2px);
+        border-color: rgba(103,232,249,.18) !important;
+        box-shadow:
+            0 18px 38px rgba(0,0,0,.23),
+            0 0 22px rgba(34,211,238,.035) !important;
+        transition: .25s ease;
+    }
+}
+
+
+</style>
+
+<style>
+/* =========================================================
+   AI INVESTMENT SUGGESTIONS — FINAL PREMIUM UPGRADE
+   Visual enhancement only. Existing IDs, JS and backend stay unchanged.
+   ========================================================= */
+.investment-section{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 8% 8%,rgba(59,130,246,.12),transparent 28%),
+      radial-gradient(circle at 92% 18%,rgba(16,185,129,.12),transparent 30%),
+      linear-gradient(145deg,#0d1633,#050a1d 72%) !important;
+}
+.investment-section .investment-header{align-items:center !important;}
+.investment-section .investment-header>div:first-child{position:relative;}
+.investment-section .investment-header>div:first-child:before{
+    content:"AI • SMART MONEY";
+    display:inline-flex;
+    margin-bottom:7px;
+    padding:4px 8px;
+    border:1px solid rgba(96,165,250,.16);
+    border-radius:999px;
+    background:rgba(59,130,246,.055);
+    color:#7dd3fc;
+    font-size:7px;
+    font-weight:900;
+    letter-spacing:.16em;
+}
+.investment-section .ai-badge{
+    position:relative;
+    overflow:hidden;
+    padding:9px 14px !important;
+    color:#d1fae5 !important;
+    background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(79,70,229,.20)) !important;
+    border-color:rgba(110,231,183,.22) !important;
+}
+.investment-section .ai-badge:before{
+    content:"";
+    display:inline-block;
+    width:6px;height:6px;
+    margin-right:6px;
+    border-radius:50%;
+    background:#34d399;
+    box-shadow:0 0 12px rgba(52,211,153,.8);
+}
+.investment-options{
+    padding:7px !important;
+    background:rgba(2,7,20,.78) !important;
+    border-color:rgba(96,165,250,.13) !important;
+}
+.investment-option{
+    position:relative;
+    min-height:52px !important;
+    letter-spacing:.01em;
+}
+.investment-option.active:after{
+    content:"";
+    position:absolute;
+    left:22%;right:22%;bottom:4px;
+    height:2px;
+    border-radius:99px;
+    background:#a5b4fc;
+    box-shadow:0 0 12px rgba(165,180,252,.65);
+}
+.investment-option-info{
+    background:
+      radial-gradient(circle at 95% 10%,rgba(129,140,248,.10),transparent 28%),
+      linear-gradient(135deg,rgba(18,29,62,.92),rgba(5,11,29,.97)) !important;
+}
+.investment-option-info .investment-details span{
+    transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.investment-option-info .investment-details span:hover{
+    transform:translateY(-2px);
+    border-color:rgba(129,140,248,.20) !important;
+    background:rgba(99,102,241,.06) !important;
+}
+.investment-allocation{
+    background:
+      radial-gradient(circle at 100% 0%,rgba(16,185,129,.09),transparent 30%),
+      linear-gradient(145deg,rgba(10,20,42,.94),rgba(7,13,30,.98)) !important;
+}
+.allocation-card{
+    position:relative;
+    overflow:hidden;
+}
+.allocation-card:after{
+    content:"";
+    position:absolute;
+    left:14px;right:14px;bottom:9px;
+    height:2px;
+    border-radius:99px;
+    background:linear-gradient(90deg,rgba(129,140,248,.55),transparent);
+    opacity:.65;
+}
+.allocation-card strong{font-size:25px !important;letter-spacing:-.5px;}
+.investment-note{
+    background:linear-gradient(90deg,rgba(245,158,11,.055),rgba(245,158,11,.018)) !important;
+}
+.investment-grid{gap:14px !important;}
+.investment-card{
+    min-height:275px !important;
+    padding:22px !important;
+    background:
+      radial-gradient(circle at 100% 0%,rgba(99,102,241,.08),transparent 34%),
+      linear-gradient(145deg,rgba(18,28,58,.94),rgba(6,12,28,.98)) !important;
+}
+.investment-card:nth-child(2){border-top-color:rgba(96,165,250,.28) !important;}
+.investment-card:nth-child(3){border-top-color:rgba(250,204,21,.25) !important;}
+.investment-card:nth-child(4){border-top-color:rgba(148,163,184,.25) !important;}
+.investment-card:hover .investment-icon{
+    transform:translateY(-2px) scale(1.03);
+    box-shadow:0 0 24px rgba(99,102,241,.14);
+}
+.investment-icon{transition:transform .2s ease,box-shadow .2s ease;}
+.investment-suggestion{
+    background:rgba(2,7,20,.34) !important;
+}
+.investment-message{
+    position:relative;
+    z-index:2;
+    margin-top:2px !important;
+    padding:13px 16px !important;
+    border-radius:14px !important;
+    background:linear-gradient(90deg,rgba(59,130,246,.055),rgba(124,58,237,.045)) !important;
+    border:1px solid rgba(96,165,250,.11) !important;
+    color:#9fb0c5 !important;
+    font-size:9px !important;
+    line-height:1.65 !important;
+}
+.ai-investment-result{
+    background:
+      radial-gradient(circle at 95% 15%,rgba(16,185,129,.13),transparent 30%),
+      linear-gradient(135deg,rgba(29,33,72,.94),rgba(6,12,29,.98)) !important;
+    border-color:rgba(110,231,183,.14) !important;
+}
+.ai-investment-result:after{
+    content:"SMART MONEY GUIDANCE";
+    margin-left:auto;
+    align-self:flex-start;
+    padding:5px 8px;
+    border-radius:999px;
+    background:rgba(16,185,129,.055);
+    border:1px solid rgba(110,231,183,.13);
+    color:#6ee7b7;
+    font-size:7px;
+    font-weight:900;
+    letter-spacing:.1em;
+    white-space:nowrap;
+}
+</style>
+
+
+<style>
+/* FINAL PREMIUM POLISH — visual only */
+html { scroll-behavior: smooth; }
+body { background:#030712 !important; }
+.dashboard-container {
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(59,130,246,.12), transparent 28%),
+    radial-gradient(circle at 88% 16%, rgba(124,58,237,.12), transparent 30%),
+    linear-gradient(135deg,#050a18 0%,#071024 48%,#030712 100%) !important;
+}
+.dashboard-container > * { position:relative; z-index:1; }
+.dashboard-section,.dashboard-status,.monthly-summary,.financial-health,.investment-section,.spending-alert,.ai-advisor,.reset-section {
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.dashboard-section:hover,.dashboard-status:hover,.monthly-summary:hover,.financial-health:hover,.investment-section:hover,.spending-alert:hover,.ai-advisor:hover {
+  transform:translateY(-2px);
+  border-color:rgba(129,140,248,.28) !important;
+  box-shadow:0 24px 60px rgba(0,0,0,.30), 0 0 34px rgba(79,70,229,.055) !important;
+}
+.dashboard-card,.summary-item,.allocation-card,.investment-card {
+  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease !important;
+}
+.dashboard-card:hover,.summary-item:hover,.allocation-card:hover,.investment-card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(129,140,248,.30) !important;
+  box-shadow:0 18px 38px rgba(0,0,0,.28),0 0 24px rgba(99,102,241,.07) !important;
+}
+.dashboard-nav-button,.dashboard-actions a,.dashboard-actions button { transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease !important; }
+.dashboard-nav-button:hover,.dashboard-actions a:hover,.dashboard-actions button:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(37,99,235,.18) !important; }
+.section-heading h2,.dashboard-status h2,.monthly-summary h2,.financial-health h2,.investment-section h2,.spending-alert h2,.ai-advisor h2 { letter-spacing:-.5px; }
+.dashboard-label,.section-label { text-shadow:0 0 18px rgba(129,140,248,.15); }
+.dashboard-card,.dashboard-section,.dashboard-status,.monthly-summary,.financial-health,.investment-section,.spending-alert,.ai-advisor { animation:premiumIn .55s ease both; }
+@keyframes premiumIn { from {opacity:0; transform:translateY(8px);} to {opacity:1; transform:translateY(0);} }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+</style>
+
+
+<style>
+/* =========================================================
+   FINANCIAL HEALTH — GREEN PROGRESS BAR FIX
+   Visual fix only. Existing JavaScript calculation is preserved.
+   ========================================================= */
+
+.financial-health .health-progress {
+    position: relative !important;
+    width: 100% !important;
+    height: 14px !important;
+    margin: 22px 0 18px !important;
+    padding: 3px !important;
+    overflow: hidden !important;
+    border-radius: 999px !important;
+    background: rgba(15, 23, 42, 0.95) !important;
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(16, 185, 129, 0.05) !important;
+}
+
+.financial-health .health-progress-bar {
+    display: block !important;
+    height: 100% !important;
+    width: 0%;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    border-radius: 999px !important;
+    background: linear-gradient(
+        90deg,
+        #16a34a 0%,
+        #22c55e 55%,
+        #4ade80 100%
+    ) !important;
+    box-shadow:
+        0 0 10px rgba(34, 197, 94, 0.55),
+        0 0 24px rgba(34, 197, 94, 0.28) !important;
+    transition: width 0.8s ease-in-out !important;
+}
+
+/* Make the score/status area match the green health indicator */
+.financial-health .health-score {
+    border-color: rgba(34, 197, 94, 0.22) !important;
+    box-shadow:
+        0 0 24px rgba(34, 197, 94, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+.financial-health .health-score span {
+    color: #4ade80 !important;
+    text-shadow: 0 0 18px rgba(34, 197, 94, 0.25);
+}
+</style>
+
+
+<style>
+/* Expense Analysis — chart only */
+.analysis-grid {
+    grid-template-columns: 1fr !important;
+}
+
+.analysis-grid .chart-container {
+    width: 100% !important;
+}
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+    <!-- ==========================================
+         HEADER
+         ========================================== -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <p class="dashboard-label">
+                AI FINANCIAL PLANNER
+            </p>
+
+            <h1>
+                Financial Dashboard
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Understand your money, improve your habits,
+                and plan your financial future.
+            </p>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <a href="/budget">
+
+                <button class="dashboard-nav-button">
+                    💰 Budget Planner
+                </button>
+
+            </a>
+
+            <a href="/">
+
+                <button class="dashboard-nav-button secondary">
+                    🏠 Home
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         FINANCIAL OVERVIEW
+         ========================================== -->
+
+    <section class="dashboard-section">
+
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="section-label">
+                    OVERVIEW
+                </p>
+
+                <h2>
+                    Your Financial Snapshot
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-cards">
+
+
+            <div class="dashboard-card income-card">
+
+                <div class="card-icon">
+                    💵
+                </div>
+
+                <div>
+
+                    <h3>
+                        Monthly Income
+                    </h3>
+
+                    <p id="dashboardIncome">
+                        ₹0
+                    </p>
+
+                    <span>
+                        Total income
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card expense-card">
+
+                <div class="card-icon">
+                    💸
+                </div>
+
+                <div>
+
+                    <h3>
+                        Total Expenses
+                    </h3>
+
+                    <p id="dashboardExpenses">
+                        ₹0
+                    </p>
+
+                    <span>
+                        Money spent
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card savings-card">
+
+                <div class="card-icon">
+                    💰
+                </div>
+
+                <div>
+
+                    <h3>
+                        Total Savings
+                    </h3>
+
+                    <p id="dashboardSavings">
+                        ₹0
+                    </p>
+
+                    <span>
+                        Money remaining
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card rate-card">
+
+                <div class="card-icon">
+                    📈
+                </div>
+
+                <div>
+
+                    <h3>
+                        Savings Rate
+                    </h3>
+
+                    <p id="dashboardRate">
+                        0%
+                    </p>
+
+                    <span>
+                        Of your income
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         FINANCIAL STATUS
+         ========================================== -->
+
+    <section class="dashboard-status">
+
+
+        <div class="status-icon">
+            💡
+        </div>
+
+
+        <div>
+
+            <p class="section-label">
+                FINANCIAL STATUS
+            </p>
+
+            <h2 id="dashboardStatus">
+                Loading...
+            </h2>
+
+            <p>
+                Your status is calculated from your
+                income, expenses and savings.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         MONTHLY FINANCIAL REPORT
+         ========================================== -->
+
+    <section class="monthly-summary">
+
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="section-label">
+                    MONTHLY REPORT
+                </p>
+
+                <h2>
+                    Financial Summary
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-details">
+
+
+            <div class="summary-item">
+
+                <span>
+                    Income
+                </span>
+
+                <strong id="reportIncome">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <span>
+                    Expenses
+                </span>
+
+                <strong id="reportExpenses">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <span>
+                    Savings
+                </span>
+
+                <strong id="reportSavings">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <span>
+                    Savings Rate
+                </span>
+
+                <strong id="reportSavingsRate">
+                    0%
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="summary-details">
+
+
+            <div class="summary-item">
+
+                <span>
+                    Monthly Budget
+                </span>
+
+                <strong id="reportBudget">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <span>
+                    Budget Used
+                </span>
+
+                <strong id="reportBudgetUsed">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <span>
+                    Budget Remaining
+                </span>
+
+                <strong id="reportBudgetRemaining">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <span>
+                    Budget Usage
+                </span>
+
+                <strong id="reportBudgetPercentage">
+                    0%
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         FINANCIAL HEALTH
+         ========================================== -->
+
+    <section class="financial-health">
+
+
+        <div class="health-header">
+
+            <div>
+
+                <p class="section-label">
+                    FINANCIAL WELLNESS
+                </p>
+
+                <h2>
+                    💯 Financial Health
+                </h2>
+
+                <p>
+                    A simple score based on your
+                    savings, spending and budget.
+                </p>
+
+            </div>
+
+
+            <div class="health-score">
+
+                <span id="healthScore">
+                    0
+                </span>
+
+                <small>
+                    /100
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="health-progress">
+
+            <div
+                id="healthProgressBar"
+                class="health-progress-bar"
+            ></div>
+
+        </div>
+
+
+        <h3 id="healthStatus">
+            Calculating...
+        </h3>
+
+
+        <p id="healthAdvice">
+            Please wait while we calculate
+            your financial health.
+        </p>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         MONTHLY BUDGET
+         ========================================== -->
+
+    <section class="budget-dashboard">
+
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="section-label">
+                    BUDGET CONTROL
+                </p>
+
+                <h2>
+                    Monthly Budget
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="budget-info">
+
+
+            <div>
+
+                <span>
+                    Budget
+                </span>
+
+                <strong id="monthlyBudget">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Used
+                </span>
+
+                <strong id="budgetUsed">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Remaining
+                </span>
+
+                <strong id="budgetRemaining">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="budget-status-row">
+
+            <span>
+                Budget Status
+            </span>
+
+            <strong id="budgetStatus">
+                Loading...
+            </strong>
+
+        </div>
+
+
+        <div class="budget-progress">
+
+            <div
+                id="budgetProgressBar"
+                class="budget-progress-bar"
+            ></div>
+
+        </div>
+
+
+        <p id="budgetPercentage">
+            0% used
+        </p>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         SAVINGS GOAL
+         ========================================== -->
+
+    <section class="savings-goal-dashboard premium-savings-goal">
+
+        <div class="savings-goal-glow"></div>
+
+        <div class="section-heading savings-goal-heading">
+            <div>
+                <p class="section-label">FUTURE PLANNING</p>
+                <h2>🎯 Savings Goal</h2>
+                <p class="savings-goal-subtitle">
+                    Track your progress toward your financial target.
+                </p>
+            </div>
+
+            <div class="goal-status-badge">
+                <span>●</span> GOAL TRACKER
+            </div>
+        </div>
+
+        <div class="savings-goal-info premium-goal-info">
+
+            <div class="goal-metric goal-target">
+                <span>Goal</span>
+                <strong id="savingsGoal">₹0</strong>
+                <small>Target amount</small>
+            </div>
+
+            <div class="goal-metric goal-current">
+                <span>Current Savings</span>
+                <strong id="currentSavings">₹0</strong>
+                <small>Saved so far</small>
+            </div>
+
+            <div class="goal-metric goal-remaining">
+                <span>Remaining</span>
+                <strong id="savingsRemaining">₹0</strong>
+                <small>Amount left</small>
+            </div>
+
+        </div>
+
+        <div class="savings-progress-header">
+            <h3>Savings Progress</h3>
+            <strong id="savingsPercentage">0% completed</strong>
+        </div>
+
+        <div class="savings-progress premium-savings-progress">
+            <div
+                id="savingsProgressBar"
+                class="savings-progress-bar"
+            ></div>
+        </div>
+
+        <div class="savings-goal-footer">
+            <span>✦ Keep building your savings</span>
+            <span>•</span>
+            <span>Small progress adds up</span>
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         AI INVESTMENT SUGGESTIONS
+         ========================================== -->
+
+    <section class="investment-section">
+
+
+        <div class="investment-header">
+
+
+            <div>
+
+                <p class="section-label">
+                    SMART MONEY GUIDANCE
+                </p>
+
+                <h2>
+                    🤖 AI Investment Suggestions
+                </h2>
+
+                <p>
+                    Explore common options for putting
+                    your savings to work.
+                </p>
+
+            </div>
+
+
+            <div class="ai-badge">
+                AI Powered
+            </div>
+
+
+        </div>
+
+<!-- INVESTMENT OPTION SELECTOR -->
+
+<div class="investment-options">
+
+    <button
+        class="investment-option active"
+        onclick="showInvestmentOption('sip')"
+    >
+        📅 SIP
+    </button>
+
+    <button
+        class="investment-option"
+        onclick="showInvestmentOption('mutual')"
+    >
+        📊 Mutual Funds
+    </button>
+
+    <button
+        class="investment-option"
+        onclick="showInvestmentOption('gold')"
+    >
+        🪙 Gold
+    </button>
+
+    <button
+        class="investment-option"
+        onclick="showInvestmentOption('silver')"
+    >
+        ⚪ Silver
+    </button>
+
+</div>
+
+
+<!-- SELECTED INVESTMENT INFORMATION -->
+
+<div
+    id="investmentOptionInfo"
+    class="investment-option-info"
+>
+
+    <h3>
+        📅 SIP
+    </h3>
+
+    <p>
+        A Systematic Investment Plan allows you
+        to invest a fixed amount regularly.
+        It can help build a disciplined
+        long-term investing habit.
+    </p>
+
+    <div class="investment-details">
+
+        <span>
+            <strong>Risk:</strong> Depends on the underlying fund
+        </span>
+
+        <span>
+            <strong>Time Horizon:</strong> Long term
+        </span>
+
+        <span>
+            <strong>Suitable for:</strong> Regular investing
+        </span>
+
+    </div>
+
+</div>
+<!-- EXAMPLE INVESTMENT ALLOCATION -->
+
+<div class="investment-allocation">
+
+    <h3>💡 Example Savings Allocation</h3>
+
+    <p class="allocation-note">
+        This is an educational example only.
+        Actual allocation should depend on your
+        goals, risk tolerance and time horizon.
+    </p>
+
+    <div class="allocation-grid">
+
+        <div class="allocation-card">
+            <span>📊 SIP / Mutual Funds</span>
+            <strong id="allocationFunds">60%</strong>
+        </div>
+
+        <div class="allocation-card">
+            <span>🪙 Gold</span>
+            <strong id="allocationGold">20%</strong>
+        </div>
+
+        <div class="allocation-card">
+            <span>⚪ Silver</span>
+            <strong id="allocationSilver">10%</strong>
+        </div>
+
+        <div class="allocation-card">
+            <span>🏦 Emergency Savings</span>
+            <strong id="allocationEmergency">10%</strong>
+        </div>
+
+    </div>
+
+</div>
+        <div class="investment-note">
+
+            💡 These are educational suggestions,
+            not guaranteed returns or personalized
+            investment advice. Consider your goals,
+            risk tolerance and time horizon before investing.
+
+        </div>
+
+
+        <div
+            id="investmentMessage"
+            class="investment-message"
+        >
+            Analyzing your savings...
+        </div>
+
+
+        <div class="investment-grid">
+
+
+            <!-- SIP -->
+
+            <div class="investment-card">
+
+
+                <div class="investment-icon">
+                    📅
+                </div>
+
+
+                <div class="investment-content">
+
+                    <h3>
+                        SIP
+                    </h3>
+
+                    <span class="investment-tag">
+                        Long-term habit
+                    </span>
+
+                    <p>
+                        A Systematic Investment Plan lets
+                        you invest a fixed amount regularly.
+                        It can be useful for disciplined,
+                        long-term investing.
+                    </p>
+
+
+                    <div class="investment-suggestion">
+
+                        <strong>
+                            Consider when:
+                        </strong>
+
+                        <span>
+                            You can invest regularly
+                            for the long term.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MUTUAL FUNDS -->
+
+            <div class="investment-card">
+
+
+                <div class="investment-icon">
+                    📊
+                </div>
+
+
+                <div class="investment-content">
+
+                    <h3>
+                        Mutual Funds
+                    </h3>
+
+                    <span class="investment-tag">
+                        Diversification
+                    </span>
+
+                    <p>
+                        Mutual funds pool money from
+                        investors and invest across
+                        different assets depending on
+                        the fund.
+                    </p>
+
+
+                    <div class="investment-suggestion">
+
+                        <strong>
+                            Consider when:
+                        </strong>
+
+                        <span>
+                            You want diversification
+                            and understand the risk involved.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- GOLD -->
+
+            <div class="investment-card">
+
+
+                <div class="investment-icon">
+                    🪙
+                </div>
+
+
+                <div class="investment-content">
+
+                    <h3>
+                        Gold
+                    </h3>
+
+                    <span class="investment-tag">
+                        Diversification
+                    </span>
+
+                    <p>
+                        Gold is commonly used as one
+                        component of a diversified
+                        portfolio.
+                    </p>
+
+
+                    <div class="investment-suggestion">
+
+                        <strong>
+                            Consider when:
+                        </strong>
+
+                        <span>
+                            You want to diversify beyond
+                            traditional financial assets.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SILVER -->
+
+            <div class="investment-card">
+
+
+                <div class="investment-icon">
+                    ⚪
+                </div>
+
+
+                <div class="investment-content">
+
+                    <h3>
+                        Silver
+                    </h3>
+
+                    <span class="investment-tag">
+                        Alternative asset
+                    </span>
+
+                    <p>
+                        Silver can be another alternative
+                        asset, but its price can fluctuate
+                        significantly.
+                    </p>
+
+
+                    <div class="investment-suggestion">
+
+                        <strong>
+                            Consider when:
+                        </strong>
+
+                        <span>
+                            You understand commodity
+                            price fluctuations.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- AI SUGGESTION -->
+
+        <div class="ai-investment-result">
+
+
+            <div class="ai-result-icon">
+                ✨
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Your Savings-Based Suggestion
+                </h3>
+
+                <p id="investmentAdvice">
+                    Analyzing your financial situation...
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         EXPENSE ANALYSIS
+         ========================================== -->
+
+    <section class="analysis-grid">
+
+
+        <div class="chart-container">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="section-label">
+                        SPENDING ANALYSIS
+                    </p>
+
+                    <h2>
+                        Expense Breakdown
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-wrapper">
+
+                <canvas id="expenseChart"></canvas>
+
+            </div>
+
+
+        </div>
+
+
+
+        
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         EXPENSE HISTORY
+         ========================================== -->
+
+    <section class="expense-history">
+
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="section-label">
+                    TRANSACTIONS
+                </p>
+
+                <h2>
+                    Expense History
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Amount
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="expenseTable">
+
+                    <tr>
+
+                        <td colspan="2">
+                            Loading...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         SPENDING ALERT
+         ========================================== -->
+
+    <section class="spending-alert">
+
+
+        <div class="alert-icon">
+            ⚠️
+        </div>
+
+
+        <div>
+
+            <p class="section-label">
+                SPENDING MONITOR
+            </p>
+
+            <h2>
+                Spending Alert
+            </h2>
+
+            <p id="spendingAlert">
+                Checking your spending...
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         AI FINANCIAL ADVISOR
+         ========================================== -->
+
+    <section class="ai-advisor">
+
+
+        <div class="advisor-header">
+
+
+            <div class="advisor-icon">
+                🤖
+            </div>
+
+
+            <div class="advisor-title">
+
+                <div class="advisor-title-row">
+                    <p class="section-label">
+                        SMART ASSISTANT
+                    </p>
+
+                    <span class="advisor-live">
+                        ● AI ACTIVE
+                    </span>
+                </div>
+
+                <h2>
+                    AI Financial Advisor
+                </h2>
+
+                <p>
+                    Smart guidance based on the financial
+                    information entered in your planner.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="advisor-insight-bar">
+
+            <div class="insight-dot">✦</div>
+
+            <div>
+                <strong>Personalized Financial Insight</strong>
+                <span>Your advice updates from your current financial data.</span>
+            </div>
+
+        </div>
+
+
+        <div class="ai-advice-content" id="aiAdvice">
+            Loading advice...
+        </div>
+
+
+        <div class="advisor-footer">
+
+            <span>✓ Based on your current financial activity</span>
+            <span>•</span>
+            <span>Educational guidance</span>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         ACTIONS
+         ========================================== -->
+
+    <div class="dashboard-actions">
+
+
+        <a href="/budget">
+
+            <button>
+                💰 Manage Budget
+            </button>
+
+        </a>
+
+
+        <a href="/">
+
+            <button>
+                🏠 Home
+            </button>
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- ==========================================
+         RESET
+         ========================================== -->
+
+    <div class="reset-section">
+
+
+        <button
+            onclick="resetFinancialData()"
+            class="reset-button"
+        >
+
+            🗑️ Reset Financial Data
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+
+    <footer class="dashboard-footer">
+
+        <p>
+            © 2026 AI Financial Budget Planner
+        </p>
+
+        <span>
+            Simple • Smart • Beginner Friendly
+        </span>
+
+    </footer>
+
+
+</div>
+
+
+
+<script>
+
+
+
+/* ==========================================
+   GLOBAL DATA
+   ========================================== */
+
+let currentSummary = null;
+
+let currentBudget = null;
+
+let currentExpenses = [];
+
+let expenseChart = null;
+
+
+
+/* ==========================================
+   LOAD SUMMARY
+   ========================================== */
+
+function loadSummary() {
+
+
+    fetch("/get_summary")
+
+    .then(function(response) {
+
+        if (!response.ok) {
+
+            throw new Error("Summary request failed");
+
+        }
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+
+        currentSummary = data;
+
+
+        let income =
+            Number(data.income || 0);
+
+
+        let expenses =
+            Number(data.expenses || 0);
+
+
+        let savings =
+            Number(data.savings || 0);
+
+
+        let savingsRate =
+            Number(data.savings_rate || 0);
+
+
+        document.getElementById(
+            "dashboardIncome"
+        ).textContent =
+            "₹" + income.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "dashboardExpenses"
+        ).textContent =
+            "₹" + expenses.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "dashboardSavings"
+        ).textContent =
+            "₹" + savings.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "dashboardRate"
+        ).textContent =
+            savingsRate + "%";
+
+
+        document.getElementById(
+            "dashboardStatus"
+        ).textContent =
+            data.status || "No status available";
+
+
+        document.getElementById(
+            "reportIncome"
+        ).textContent =
+            "₹" + income.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "reportExpenses"
+        ).textContent =
+            "₹" + expenses.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "reportSavings"
+        ).textContent =
+            "₹" + savings.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "reportSavingsRate"
+        ).textContent =
+            savingsRate + "%";
+
+
+        calculateFinancialHealth();
+
+        updateInvestmentSuggestion();
+
+    })
+
+    .catch(function(error) {
+
+        console.log(
+            "Summary error:",
+            error
+        );
+
+    });
+
+}
+
+
+
+/* ==========================================
+   LOAD BUDGET
+   ========================================== */
+
+function loadBudget() {
+
+
+    fetch("/get_budget_status")
+
+    .then(function(response) {
+
+        if (!response.ok) {
+
+            throw new Error("Budget request failed");
+
+        }
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+
+        currentBudget = data;
+
+
+        let budget =
+            Number(data.budget || 0);
+
+
+        let used =
+            Number(data.used || 0);
+
+
+        let remaining =
+            Number(data.remaining || 0);
+
+
+        document.getElementById(
+            "monthlyBudget"
+        ).textContent =
+            "₹" + budget.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "budgetUsed"
+        ).textContent =
+            "₹" + used.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "budgetRemaining"
+        ).textContent =
+            "₹" + remaining.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "budgetStatus"
+        ).textContent =
+            data.status || "No budget set";
+
+
+        document.getElementById(
+            "reportBudget"
+        ).textContent =
+            "₹" + budget.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "reportBudgetUsed"
+        ).textContent =
+            "₹" + used.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "reportBudgetRemaining"
+        ).textContent =
+            "₹" + remaining.toLocaleString("en-IN");
+
+
+        let percentage = 0;
+
+
+        if (budget > 0) {
+
+            percentage =
+                (used / budget) * 100;
+
+        }
+
+
+        if (percentage < 0) {
+
+            percentage = 0;
+
+        }
+
+
+        let displayPercentage =
+            Math.round(percentage);
+
+
+        document.getElementById(
+            "reportBudgetPercentage"
+        ).textContent =
+            displayPercentage + "%";
+
+
+        document.getElementById(
+            "budgetPercentage"
+        ).textContent =
+            displayPercentage + "% used";
+
+
+        let progressPercentage =
+            Math.min(percentage, 100);
+
+
+        document.getElementById(
+            "budgetProgressBar"
+        ).style.width =
+            progressPercentage + "%";
+
+
+        let progressBar =
+            document.getElementById(
+                "budgetProgressBar"
+            );
+
+
+        if (percentage < 80) {
+
+            progressBar.style.background =
+                "#16a34a";
+
+        }
+
+        else if (percentage < 100) {
+
+            progressBar.style.background =
+                "#f59e0b";
+
+        }
+
+        else {
+
+            progressBar.style.background =
+                "#dc2626";
+
+        }
+
+
+        calculateFinancialHealth();
+
+        updateInvestmentSuggestion();
+
+    })
+
+    .catch(function(error) {
+
+        console.log(
+            "Budget error:",
+            error
+        );
+
+    });
+
+}
+
+
+
+/* ==========================================
+   LOAD EXPENSES
+   ========================================== */
+
+function loadExpenses() {
+
+    fetch("/get_expenses")
+        .then(function(response) {
+
+            if (!response.ok) {
+                throw new Error("Failed to load expenses");
+            }
+
+            return response.json();
+
+        })
+        .then(function(data) {
+
+            currentExpenses = data || [];
+
+            const table =
+                document.getElementById("expenseTable");
+
+            table.innerHTML = "";
+
+            /* No expenses */
+            if (currentExpenses.length === 0) {
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="2">
+                            No expenses available
+                        </td>
+                    </tr>
+                `;
+
+                if (expenseChart) {
+                    expenseChart.destroy();
+                    expenseChart = null;
+                }
+
+                return;
+            }
+
+
+            /* Group expenses by category */
+
+            const categoryTotals = {};
+
+
+            currentExpenses.forEach(function(expense) {
+
+                const category =
+                    String(expense.category || "Other");
+
+                const amount =
+                    Number(expense.amount || 0);
+
+
+                if (!categoryTotals[category]) {
+                    categoryTotals[category] = 0;
+                }
+
+
+                categoryTotals[category] += amount;
+
+            });
+
+
+            /* Expense table */
+
+            currentExpenses.forEach(function(expense) {
+
+                const row =
+                    document.createElement("tr");
+
+                const categoryCell =
+                    document.createElement("td");
+
+                const amountCell =
+                    document.createElement("td");
+
+
+                categoryCell.textContent =
+                    expense.category || "Other";
+
+
+                amountCell.textContent =
+                    "₹" +
+                    Number(expense.amount || 0).toFixed(2);
+
+
+                row.appendChild(categoryCell);
+
+                row.appendChild(amountCell);
+
+                table.appendChild(row);
+
+            });
+
+
+            /* Chart data */
+
+            const categories =
+                Object.keys(categoryTotals);
+
+            const amounts =
+                Object.values(categoryTotals);
+
+
+            /* Find chart */
+
+            const chartCanvas =
+                document.getElementById("expenseChart");
+
+
+            if (!chartCanvas) {
+
+                console.error(
+                    "expenseChart canvas not found."
+                );
+
+                return;
+
+            }
+
+
+            /* Destroy previous chart */
+
+            if (expenseChart) {
+
+                expenseChart.destroy();
+
+                expenseChart = null;
+
+            }
+
+
+            /* Create chart */
+
+            expenseChart = new Chart(
+                chartCanvas,
+                {
+                    type: "doughnut",
+
+                    data: {
+
+                        labels: categories,
+
+                        datasets: [
+                            {
+                                data: amounts,
+                                borderWidth: 2
+                            }
+                        ]
+
+                    },
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+                        plugins: {
+
+                            legend: {
+                                position: "bottom"
+                            },
+
+                            tooltip: {
+
+                                callbacks: {
+
+                                    label:
+                                        function(context) {
+
+                                            const value =
+                                                Number(
+                                                    context.raw || 0
+                                                );
+
+                                            return (
+                                                context.label
+                                                + ": ₹"
+                                                + value.toFixed(2)
+                                            );
+
+                                        }
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+            );
+
+
+            /* Load category analysis */
+
+        
+        })
+
+        .catch(function(error) {
+
+            console.error(
+                "Expense loading error:",
+                error
+            );
+
+
+            const table =
+                document.getElementById(
+                    "expenseTable"
+                );
+
+
+            if (table) {
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="2">
+                            Unable to load expenses
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+        });
+
+}
+
+/* ==========================================
+   EXPENSE CHART
+   ========================================== */
+
+function createExpenseChart(
+    categories,
+    amounts
+) {
+
+
+    let chartCanvas =
+        document.getElementById(
+            "expenseChart"
+        );
+
+
+    if (expenseChart) {
+
+        expenseChart.destroy();
+
+    }
+
+
+    if (categories.length === 0) {
+
+        return;
+
+    }
+
+
+    expenseChart = new Chart(
+
+        chartCanvas,
+
+        {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: categories,
+
+                datasets: [{
+
+                    data: amounts,
+
+                    borderWidth: 0
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                cutout: "65%",
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+}
+
+
+
+/* ==========================================
+   CATEGORY ANALYSIS
+   ========================================== */
+
+
+
+
+
+/* ==========================================
+   SPENDING ALERT
+   ========================================== */
+
+function loadSpendingAlert() {
+
+
+    fetch("/get_spending_alert")
+
+    .then(function(response) {
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+
+        document.getElementById(
+            "spendingAlert"
+        ).textContent =
+            data.alert ||
+            "No spending alert available.";
+
+    })
+
+    .catch(function(error) {
+
+
+        console.log(
+            "Spending alert error:",
+            error
+        );
+
+
+        document.getElementById(
+            "spendingAlert"
+        ).textContent =
+            "Unable to load spending alert.";
+
+    });
+
+}
+
+
+
+/* ==========================================
+   LOAD SAVINGS GOAL
+   ========================================== */
+
+function loadSavingsGoal() {
+
+
+    fetch("/get_savings_goal")
+
+    .then(function(response) {
+
+        return response.json();
+
+    })
+
+    .then(function(goalData) {
+
+
+        let goal =
+            Number(goalData.goal || 0);
+
+
+        let savings = 0;
+
+
+        if (currentSummary) {
+
+            savings =
+                Number(
+                    currentSummary.savings || 0
+                );
+
+        }
+
+
+        document.getElementById(
+            "savingsGoal"
+        ).textContent =
+            "₹" + goal.toLocaleString("en-IN");
+
+
+        document.getElementById(
+            "currentSavings"
+        ).textContent =
+            "₹" + savings.toLocaleString("en-IN");
+
+
+        let remaining =
+            goal - savings;
+
+
+        if (remaining < 0) {
+
+            remaining = 0;
+
+        }
+
+
+        document.getElementById(
+            "savingsRemaining"
+        ).textContent =
+            "₹" + remaining.toLocaleString("en-IN");
+
+
+        let percentage = 0;
+
+
+        if (goal > 0) {
+
+            percentage =
+                (savings / goal) * 100;
+
+        }
+
+
+        percentage =
+            Math.max(
+                0,
+                Math.min(
+                    percentage,
+                    100
+                )
+            );
+
+
+        document.getElementById(
+            "savingsProgressBar"
+        ).style.width =
+            percentage + "%";
+
+
+        document.getElementById(
+            "savingsPercentage"
+        ).textContent =
+            Math.round(percentage)
+            + "% completed";
+
+    })
+
+    .catch(function(error) {
+
+        console.log(
+            "Savings goal error:",
+            error
+        );
+
+    });
+
+}
+
+
+
+/* ==========================================
+   FINANCIAL HEALTH
+   ========================================== */
+
+function calculateFinancialHealth() {
+
+
+    if (!currentSummary) {
+
+        return;
+
+    }
+
+
+    let income =
+        Number(
+            currentSummary.income || 0
+        );
+
+
+    let expenses =
+        Number(
+            currentSummary.expenses || 0
+        );
+
+
+    let savings =
+        Number(
+            currentSummary.savings || 0
+        );
+
+
+    if (income <= 0) {
+
+
+        document.getElementById(
+            "healthScore"
+        ).textContent =
+            "0";
+
+
+        document.getElementById(
+            "healthStatus"
+        ).textContent =
+            "No Financial Data";
+
+
+        document.getElementById(
+            "healthAdvice"
+        ).textContent =
+            "Enter your income and expenses to calculate your financial health.";
+
+
+        document.getElementById(
+            "healthProgressBar"
+        ).style.width =
+            "0%";
+
+
+        return;
+
+    }
+
+
+    let score = 0;
+
+
+    /* Savings score */
+
+    let savingsRate =
+        (savings / income) * 100;
+
+
+    if (savingsRate >= 30) {
+
+        score += 40;
+
+    }
+
+    else if (savingsRate >= 20) {
+
+        score += 30;
+
+    }
+
+    else if (savingsRate >= 10) {
+
+        score += 20;
+
+    }
+
+    else if (savingsRate > 0) {
+
+        score += 10;
+
+    }
+
+
+    /* Expense control */
+
+    let expenseRate =
+        (expenses / income) * 100;
+
+
+    if (expenseRate <= 50) {
+
+        score += 30;
+
+    }
+
+    else if (expenseRate <= 70) {
+
+        score += 20;
+
+    }
+
+    else if (expenseRate <= 90) {
+
+        score += 10;
+
+    }
+
+
+    /* Budget score */
+
+    if (currentBudget) {
+
+
+        let budget =
+            Number(
+                currentBudget.budget || 0
+            );
+
+
+        let used =
+            Number(
+                currentBudget.used || 0
+            );
+
+
+        if (budget > 0) {
+
+
+            let usage =
+                (used / budget) * 100;
+
+
+            if (usage <= 80) {
+
+                score += 30;
+
+            }
+
+            else if (usage < 100) {
+
+                score += 20;
+
+            }
+
+            else {
+
+                score += 5;
+
+            }
+
+        }
+
+    }
+
+
+    score =
+        Math.min(
+            score,
+            100
+        );
+
+
+    document.getElementById(
+        "healthScore"
+    ).textContent =
+        score;
+
+
+    document.getElementById(
+        "healthProgressBar"
+    ).style.width =
+        score + "%";
+
+
+    let status = "";
+
+    let advice = "";
+
+
+    if (score >= 80) {
+
+
+        status =
+            "Excellent Financial Health";
+
+
+        advice =
+            "Great job! Your savings, expenses and budget are well managed.";
+
+    }
+
+    else if (score >= 60) {
+
+
+        status =
+            "Good Financial Health";
+
+
+        advice =
+            "You are doing well. Keep improving your savings and spending habits.";
+
+    }
+
+    else if (score >= 40) {
+
+
+        status =
+            "Average Financial Health";
+
+
+        advice =
+            "Try reducing unnecessary expenses and increasing your savings.";
+
+    }
+
+    else {
+
+
+        status =
+            "Needs Improvement";
+
+
+        advice =
+            "Focus on controlling expenses, following your budget and building savings.";
+
+    }
+
+
+    document.getElementById(
+        "healthStatus"
+    ).textContent =
+        status;
+
+
+    document.getElementById(
+        "healthAdvice"
+    ).textContent =
+        advice;
+
+}
+
+
+
+/* ==========================================
+   AI FINANCIAL ADVICE
+   ========================================== */
+
+function loadAdvice() {
+
+
+    fetch("/get_advice")
+
+    .then(function(response) {
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+
+        document.getElementById(
+            "aiAdvice"
+        ).textContent =
+            data.advice ||
+            "No advice available.";
+
+    })
+
+    .catch(function(error) {
+
+
+        console.log(
+            "Advice error:",
+            error
+        );
+
+
+        document.getElementById(
+            "aiAdvice"
+        ).textContent =
+            "Unable to load financial advice.";
+
+    });
+
+}
+
+
+
+/* ==========================================
+   INVESTMENT SUGGESTION
+   ========================================== */
+
+function updateInvestmentSuggestion() {
+
+
+    let message =
+        document.getElementById(
+            "investmentMessage"
+        );
+
+
+    let advice =
+        document.getElementById(
+            "investmentAdvice"
+        );
+
+
+    if (!currentSummary) {
+
+        message.textContent =
+            "Enter your financial information to see a savings-based suggestion.";
+
+        advice.textContent =
+            "Your suggestion will appear here after your income and expenses are available.";
+
+        return;
+
+    }
+
+
+    let income =
+        Number(
+            currentSummary.income || 0
+        );
+
+
+    let expenses =
+        Number(
+            currentSummary.expenses || 0
+        );
+
+
+    let savings =
+        Number(
+            currentSummary.savings || 0
+        );
+
+
+    let savingsRate = 0;
+
+
+    if (income > 0) {
+
+        savingsRate =
+            (savings / income) * 100;
+
+    }
+
+
+    if (income <= 0) {
+
+
+        message.textContent =
+            "Enter your income and expenses first.";
+
+
+        advice.textContent =
+            "Once your savings are calculated, this section will provide a simple educational suggestion.";
+
+        return;
+
+    }
+
+
+    if (savings <= 0) {
+
+
+        message.textContent =
+            "Your current savings are low. Focus on creating a positive monthly surplus first.";
+
+
+        advice.textContent =
+            "Before considering investments, focus on controlling expenses and building regular savings.";
+
+        return;
+
+    }
+
+
+    if (savingsRate < 10) {
+
+
+        message.textContent =
+            "Your savings rate is below 10%. Strengthening your savings habit may be the first priority.";
+
+
+        advice.textContent =
+            "Consider building a basic emergency reserve and improving your monthly surplus before taking investment risks.";
+
+        return;
+
+    }
+
+
+    if (savingsRate < 20) {
+
+
+        message.textContent =
+            "You are building savings. A regular investment habit may be worth exploring after keeping enough emergency savings aside.";
+
+
+        advice.textContent =
+            "For someone comfortable with long-term investing, learning about diversified mutual funds and SIPs may be a useful next step. Start only after considering your goals and risk tolerance.";
+
+        return;
+
+    }
+
+
+    if (savingsRate < 30) {
+
+
+        message.textContent =
+            "Your savings rate is healthy. You may have room to explore long-term investment options.";
+
+
+        advice.textContent =
+            "A disciplined SIP approach can be worth learning about for long-term goals. Diversification can also include other asset classes such as gold, depending on your risk tolerance.";
+
+        return;
+
+    }
+
+
+    message.textContent =
+        "You have a strong monthly surplus. You may have more flexibility to build a diversified long-term plan.";
+
+
+    advice.textContent =
+        "Consider learning about diversified mutual funds through SIPs and keeping a suitable portion of your overall portfolio diversified. Gold or silver may be considered as alternative assets, but they can fluctuate in value.";
+
+}
+/* ==========================================
+   INVESTMENT ALLOCATION
+   ========================================== */
+
+function updateInvestmentAllocation() {
+
+    const funds =
+        document.getElementById("allocationFunds");
+
+    const gold =
+        document.getElementById("allocationGold");
+
+    const silver =
+        document.getElementById("allocationSilver");
+
+    const emergency =
+        document.getElementById("allocationEmergency");
+
+
+    if (!funds || !gold || !silver || !emergency) {
+        return;
+    }
+
+
+    if (!currentSummary) {
+        return;
+    }
+
+
+    const income =
+        Number(currentSummary.income || 0);
+
+    const savings =
+        Number(currentSummary.savings || 0);
+
+
+    if (income <= 0 || savings <= 0) {
+
+        funds.textContent = "0%";
+        gold.textContent = "0%";
+        silver.textContent = "0%";
+        emergency.textContent = "100%";
+
+        return;
+    }
+
+
+    const savingsRate =
+        (savings / income) * 100;
+
+
+    if (savingsRate < 10) {
+
+        funds.textContent = "20%";
+        gold.textContent = "10%";
+        silver.textContent = "5%";
+        emergency.textContent = "65%";
+
+    }
+
+    else if (savingsRate < 20) {
+
+        funds.textContent = "40%";
+        gold.textContent = "15%";
+        silver.textContent = "5%";
+        emergency.textContent = "40%";
+
+    }
+
+    else if (savingsRate < 30) {
+
+        funds.textContent = "50%";
+        gold.textContent = "15%";
+        silver.textContent = "5%";
+        emergency.textContent = "30%";
+
+    }
+
+    else {
+
+        funds.textContent = "60%";
+        gold.textContent = "20%";
+        silver.textContent = "10%";
+        emergency.textContent = "10%";
+
+    }
+
+}
+/* ==========================================
+   INVESTMENT OPTION SELECTOR
+   ========================================== */
+
+function showInvestmentOption(option) {
+
+    const info =
+        document.getElementById("investmentOptionInfo");
+
+    const buttons =
+        document.querySelectorAll(".investment-option");
+
+    buttons.forEach(function(button) {
+        button.classList.remove("active");
+    });
+
+    const selectedButton =
+        document.querySelector(
+            `.investment-option[onclick="showInvestmentOption('${option}')"]`
+        );
+
+    if (selectedButton) {
+        selectedButton.classList.add("active");
+    }
+
+
+    if (option === "sip") {
+
+        info.innerHTML = `
+            <h3>📅 SIP</h3>
+
+            <p>
+                A Systematic Investment Plan allows you
+                to invest a fixed amount regularly.
+                It can help build a disciplined
+                long-term investing habit.
+            </p>
+
+            <div class="investment-details">
+
+                <span>
+                    <strong>Risk:</strong>
+                    Depends on the underlying fund
+                </span>
+
+                <span>
+                    <strong>Time Horizon:</strong>
+                    Long term
+                </span>
+
+                <span>
+                    <strong>Suitable for:</strong>
+                    Regular investing
+                </span>
+
+            </div>
+        `;
+
+    }
+
+
+    else if (option === "mutual") {
+
+        info.innerHTML = `
+            <h3>📊 Mutual Funds</h3>
+
+            <p>
+                Mutual funds pool money from investors
+                and invest in different assets according
+                to the fund's objective.
+            </p>
+
+            <div class="investment-details">
+
+                <span>
+                    <strong>Risk:</strong>
+                    Depends on the fund
+                </span>
+
+                <span>
+                    <strong>Time Horizon:</strong>
+                    Medium to long term
+                </span>
+
+                <span>
+                    <strong>Suitable for:</strong>
+                    Diversification
+                </span>
+
+            </div>
+        `;
+
+    }
+
+
+    else if (option === "gold") {
+
+        info.innerHTML = `
+            <h3>🪙 Gold</h3>
+
+            <p>
+                Gold can be used as one component of
+                a diversified portfolio. Its value can
+                fluctuate over time.
+            </p>
+
+            <div class="investment-details">
+
+                <span>
+                    <strong>Risk:</strong>
+                    Price fluctuations
+                </span>
+
+                <span>
+                    <strong>Time Horizon:</strong>
+                    Depends on your goal
+                </span>
+
+                <span>
+                    <strong>Suitable for:</strong>
+                    Portfolio diversification
+                </span>
+
+            </div>
+        `;
+
+    }
+
+
+    else if (option === "silver") {
+
+        info.innerHTML = `
+            <h3>⚪ Silver</h3>
+
+            <p>
+                Silver is an alternative asset whose
+                price can fluctuate significantly.
+            </p>
+
+            <div class="investment-details">
+
+                <span>
+                    <strong>Risk:</strong>
+                    Higher price fluctuations
+                </span>
+
+                <span>
+                    <strong>Time Horizon:</strong>
+                    Depends on your goal
+                </span>
+
+                <span>
+                    <strong>Suitable for:</strong>
+                    Alternative asset diversification
+                </span>
+
+            </div>
+        `;
+
+    }
+
+}
+
+/* ==========================================
+   ESCAPE HTML
+   ========================================== */
+
+function escapeHtml(value) {
+
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+
+/* ==========================================
+   RESET DATA
+   ========================================== */
+
+function resetFinancialData() {
+
+
+    let confirmation =
+        confirm(
+            "Are you sure you want to reset all your financial data?"
+        );
+
+
+    if (!confirmation) {
+
+        return;
+
+    }
+
+
+    fetch(
+        "/reset_data",
+        {
+            method: "POST"
+        }
+    )
+
+    .then(function(response) {
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+
+        alert(
+            data.message ||
+            "Financial data reset successfully."
+        );
+
+
+        location.reload();
+
+    })
+
+    .catch(function(error) {
+
+
+        console.log(
+            "Reset error:",
+            error
+        );
+
+
+        alert(
+            "Unable to reset financial data."
+        );
+
+    });
+
+}
+
+
+
+/* ==========================================
+   LOAD DASHBOARD
+   ========================================== */
+
+function loadDashboard() {
+
+
+    loadSummary();
+
+    loadBudget();
+
+    loadExpenses();
+
+    loadSavingsGoal();
+
+    loadSpendingAlert();
+
+    loadAdvice();
+
+}
+
+
+
+/* ==========================================
+   START DASHBOARD
+   ========================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadDashboard();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

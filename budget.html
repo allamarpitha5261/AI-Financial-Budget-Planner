@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Financial Budget Planner</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="budget-container">
+
+    <!-- PAGE TITLE -->
+
+    <h1>AI Financial Budget Planner</h1>
+
+    <p>
+        Plan your monthly finances easily
+    </p>
+
+
+    <!-- MONTHLY INCOME -->
+
+    <div class="budget-section">
+
+        <h2>💰 Monthly Income</h2>
+
+        <input
+            type="number"
+            id="income"
+            placeholder="Enter your income"
+            min="1"
+        >
+
+        <button onclick="saveIncome()">
+            Save Income
+        </button>
+
+        <p id="incomeMessage"></p>
+
+    </div>
+
+
+    <!-- MONTHLY BUDGET -->
+
+    <div class="budget-section">
+
+        <h2>💵 Monthly Budget</h2>
+
+        <input
+            type="number"
+            id="monthlyBudget"
+            placeholder="Enter your monthly budget"
+            min="1"
+        >
+
+        <button onclick="saveBudget()">
+            Save Budget
+        </button>
+
+        <p id="budgetMessage"></p>
+
+    </div>
+
+
+    <!-- ADD EXPENSE -->
+
+    <div class="budget-section">
+
+        <h2>💸 Add Expense</h2>
+
+        <input
+            type="text"
+            id="category"
+            placeholder="Expense category"
+        >
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="Expense amount"
+            min="1"
+        >
+
+        <button onclick="addExpense()">
+            Add Expense
+        </button>
+
+        <p id="expenseMessage"></p>
+
+    </div>
+
+
+    <!-- SAVINGS GOAL -->
+
+    <div class="budget-section">
+
+        <h2>🎯 Savings Goal</h2>
+
+        <p>
+            Set a target amount that you want to save.
+        </p>
+
+        <input
+            type="number"
+            id="savingsGoalInput"
+            placeholder="Enter savings goal"
+            min="1"
+        >
+
+        <button onclick="setSavingsGoal()">
+            Set Savings Goal
+        </button>
+
+        <p id="savingsGoalMessage"></p>
+
+    </div>
+
+
+    <!-- VIEW DASHBOARD -->
+
+    <div class="budget-section">
+
+        <a href="/dashboard">
+
+            <button>
+                📊 View Dashboard
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+// ==========================================
+// SAVE INCOME
+// ==========================================
+
+function saveIncome() {
+
+    let income =
+        Number(
+            document.getElementById(
+                "income"
+            ).value
+        );
+
+
+    if (!income || income <= 0) {
+
+        document.getElementById(
+            "incomeMessage"
+        ).textContent =
+            "Please enter a valid income.";
+
+        return;
+
+    }
+
+
+    fetch("/set_income", {
+
+        method: "POST",
+
+        headers: {
+
+            "Content-Type":
+                "application/json"
+
+        },
+
+        body: JSON.stringify({
+
+            amount: income
+
+        })
+
+    })
+
+
+    .then(function(response) {
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to save income"
+            );
+
+        }
+
+        return response.json();
+
+    })
+
+
+    .then(function(data) {
+
+        document.getElementById(
+            "incomeMessage"
+        ).textContent =
+            "✅ " + data.message;
+
+    })
+
+
+    .catch(function(error) {
+
+        console.log(
+            "Income error:",
+            error
+        );
+
+        document.getElementById(
+            "incomeMessage"
+        ).textContent =
+            "❌ Error saving income.";
+
+    });
+
+}
+
+
+
+// ==========================================
+// SAVE MONTHLY BUDGET
+// ==========================================
+
+function saveBudget() {
+
+    let budgetInput =
+        document.getElementById(
+            "monthlyBudget"
+        );
+
+
+    let budget =
+        Number(budgetInput.value);
+
+
+    if (!budget || budget <= 0) {
+
+        document.getElementById(
+            "budgetMessage"
+        ).textContent =
+            "Please enter a valid budget.";
+
+        return;
+
+    }
+
+
+    fetch("/set_budget", {
+
+        method: "POST",
+
+        headers: {
+
+            "Content-Type":
+                "application/json"
+
+        },
+
+        body: JSON.stringify({
+
+            amount: budget
+
+        })
+
+    })
+
+
+    .then(function(response) {
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to save budget"
+            );
+
+        }
+
+        return response.json();
+
+    })
+
+
+    .then(function(data) {
+
+        document.getElementById(
+            "budgetMessage"
+        ).textContent =
+            "✅ " + data.message;
+
+    })
+
+
+    .catch(function(error) {
+
+        console.log(
+            "Budget error:",
+            error
+        );
+
+        document.getElementById(
+            "budgetMessage"
+        ).textContent =
+            "❌ Error saving budget.";
+
+    });
+
+}
+
+
+
+// ==========================================
+// ADD EXPENSE
+// ==========================================
+
+function addExpense() {
+
+    let income =
+        Number(
+            document.getElementById(
+                "income"
+            ).value
+        );
+
+
+    let category =
+        document.getElementById(
+            "category"
+        ).value.trim();
+
+
+    let amount =
+        Number(
+            document.getElementById(
+                "amount"
+            ).value
+        );
+
+
+    if (!income || income <= 0) {
+
+        document.getElementById(
+            "expenseMessage"
+        ).textContent =
+            "Please enter your monthly income.";
+
+        return;
+
+    }
+
+
+    if (category === "") {
+
+        document.getElementById(
+            "expenseMessage"
+        ).textContent =
+            "Please enter an expense category.";
+
+        return;
+
+    }
+
+
+    if (!amount || amount <= 0) {
+
+        document.getElementById(
+            "expenseMessage"
+        ).textContent =
+            "Please enter a valid expense amount.";
+
+        return;
+
+    }
+
+
+    fetch("/add_expense", {
+
+        method: "POST",
+
+        headers: {
+
+            "Content-Type":
+                "application/json"
+
+        },
+
+        body: JSON.stringify({
+
+            income: income,
+
+            category: category,
+
+            amount: amount
+
+        })
+
+    })
+
+
+    .then(function(response) {
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to save expense"
+            );
+
+        }
+
+        return response.json();
+
+    })
+
+
+    .then(function(data) {
+
+        document.getElementById(
+            "expenseMessage"
+        ).textContent =
+            "✅ " + data.message;
+
+
+        document.getElementById(
+            "category"
+        ).value = "";
+
+
+        document.getElementById(
+            "amount"
+        ).value = "";
+
+    })
+
+
+    .catch(function(error) {
+
+        console.log(
+            "Expense error:",
+            error
+        );
+
+        document.getElementById(
+            "expenseMessage"
+        ).textContent =
+            "❌ Error saving expense.";
+
+    });
+
+}
+
+
+
+// ==========================================
+// SET SAVINGS GOAL
+// ==========================================
+
+function setSavingsGoal() {
+
+    let goal =
+        Number(
+            document.getElementById(
+                "savingsGoalInput"
+            ).value
+        );
+
+
+    if (!goal || goal <= 0) {
+
+        document.getElementById(
+            "savingsGoalMessage"
+        ).textContent =
+            "Please enter a valid savings goal.";
+
+        return;
+
+    }
+
+
+    fetch("/set_savings_goal", {
+
+        method: "POST",
+
+        headers: {
+
+            "Content-Type":
+                "application/json"
+
+        },
+
+        body: JSON.stringify({
+
+            amount: goal
+
+        })
+
+    })
+
+
+    .then(function(response) {
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to save savings goal"
+            );
+
+        }
+
+        return response.json();
+
+    })
+
+
+    .then(function(data) {
+
+        document.getElementById(
+            "savingsGoalMessage"
+        ).textContent =
+            "✅ " + data.message;
+
+    })
+
+
+    .catch(function(error) {
+
+        console.log(
+            "Savings goal error:",
+            error
+        );
+
+        document.getElementById(
+            "savingsGoalMessage"
+        ).textContent =
+            "❌ Error saving savings goal.";
+
+    });
+
+}
+
+
+
+// ==========================================
+// LOAD INCOME
+// ==========================================
+
+function loadIncome() {
+
+    fetch("/get_income")
+
+    .then(function(response) {
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+        if (data.income > 0) {
+
+            document.getElementById(
+                "income"
+            ).value =
+                data.income;
+
+        }
+
+    })
+
+    .catch(function(error) {
+
+        console.log(
+            "Error loading income:",
+            error
+        );
+
+    });
+
+}
+
+
+
+// ==========================================
+// LOAD BUDGET
+// ==========================================
+
+function loadBudget() {
+
+    fetch("/get_budget")
+
+    .then(function(response) {
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+        if (data.budget > 0) {
+
+            document.getElementById(
+                "monthlyBudget"
+            ).value =
+                data.budget;
+
+        }
+
+    })
+
+    .catch(function(error) {
+
+        console.log(
+            "Error loading budget:",
+            error
+        );
+
+    });
+
+}
+
+
+
+// ==========================================
+// LOAD SAVINGS GOAL
+// ==========================================
+
+function loadSavingsGoal() {
+
+    fetch("/get_savings_goal")
+
+    .then(function(response) {
+
+        return response.json();
+
+    })
+
+    .then(function(data) {
+
+        if (data.goal > 0) {
+
+            document.getElementById(
+                "savingsGoalInput"
+            ).value =
+                data.goal;
+
+        }
+
+    })
+
+    .catch(function(error) {
+
+        console.log(
+            "Error loading savings goal:",
+            error
+        );
+
+    });
+
+}
+
+
+
+// ==========================================
+// PAGE LOAD
+// ==========================================
+
+loadIncome();
+
+loadBudget();
+
+loadSavingsGoal();
+
+
+</script>
+
+</body>
+
+</html>
+
