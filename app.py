@@ -3,7 +3,7 @@ from flask import Flask, render_template, request, jsonify, redirect, url_for
 import sqlite3
 import os
 
-app = Flask(__name__, template_folder=".", static_folder=".")
+app = Flask(__name__, template_folder=".", static_folder="assets")
 
 # ==========================================
 # DATABASE
@@ -1227,6 +1227,7 @@ init_db()
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=False)
+
 
 
 
