@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Financial Budget Planner</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     HOME PAGE
+     ========================================== -->
+
+<div class="home-container">
+
+
+    <!-- ======================================
+         NAVIGATION
+         ====================================== -->
+
+    <nav class="home-nav">
+
+        <div class="logo">
+            💰 AI Budget Planner
+        </div>
+
+
+        <div class="nav-buttons">
+
+            <a href="/budget">
+
+                <button class="nav-button">
+                    Budget Planner
+                </button>
+
+            </a>
+
+
+            <a href="/dashboard">
+
+                <button class="nav-button">
+                    Dashboard
+                </button>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ======================================
+         HERO SECTION
+         ====================================== -->
+
+    <section class="hero-section">
+
+
+        <div class="hero-content">
+
+
+            <div class="hero-icon">
+                💰
+            </div>
+
+
+            <h1>
+                AI Financial Budget Planner
+            </h1>
+
+
+            <p class="hero-description">
+
+                Take control of your money with
+                a simple and smart financial
+                planning tool.
+
+            </p>
+
+
+            <p class="hero-subdescription">
+
+                Track your income, manage expenses,
+                set budgets, monitor savings and
+                understand your financial health.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+                <a href="/budget">
+
+                    <button class="primary-button">
+
+                        🚀 Get Started
+
+                    </button>
+
+                </a>
+
+
+                <a href="/dashboard">
+
+                    <button class="secondary-button">
+
+                        📊 View Dashboard
+
+                    </button>
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         FEATURES
+         ====================================== -->
+
+    <section class="features-section">
+
+
+        <h2>
+            Everything You Need to Manage Your Money
+        </h2>
+
+
+        <p class="features-subtitle">
+
+            Simple tools to help you understand
+            and improve your financial habits.
+
+        </p>
+
+
+        <div class="feature-grid">
+
+
+            <!-- FEATURE 1 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    💵
+                </div>
+
+                <h3>
+                    Track Income
+                </h3>
+
+                <p>
+
+                    Keep track of your monthly
+                    income and understand how much
+                    money you have available.
+
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 2 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    💸
+                </div>
+
+                <h3>
+                    Manage Expenses
+                </h3>
+
+                <p>
+
+                    Add and organize expenses by
+                    categories such as food,
+                    rent, education and transport.
+
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 3 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Expense Analysis
+                </h3>
+
+                <p>
+
+                    View your spending breakdown
+                    with an easy-to-understand
+                    expense chart.
+
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 4 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Savings Goal
+                </h3>
+
+                <p>
+
+                    Set a savings target and track
+                    your progress towards reaching
+                    your goal.
+
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 5 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📅
+                </div>
+
+                <h3>
+                    Monthly Budget
+                </h3>
+
+                <p>
+
+                    Set a monthly budget and monitor
+                    how much of your budget you have
+                    already used.
+
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 6 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    💯
+                </div>
+
+                <h3>
+                    Financial Health
+                </h3>
+
+                <p>
+
+                    Get a simple financial health
+                    score based on your spending
+                    and savings habits.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         HOW IT WORKS
+         ====================================== -->
+
+    <section class="how-section">
+
+
+        <h2>
+            How It Works
+        </h2>
+
+
+        <div class="steps-grid">
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <h3>
+                    Enter Your Income
+                </h3>
+
+                <p>
+
+                    Enter your monthly income
+                    to start planning your finances.
+
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <h3>
+                    Add Expenses
+                </h3>
+
+                <p>
+
+                    Add your expenses and organize
+                    them into different categories.
+
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <h3>
+                    Set Your Budget
+                </h3>
+
+                <p>
+
+                    Create a monthly budget and
+                    savings goal.
+
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    4
+                </div>
+
+                <h3>
+                    Check Your Dashboard
+                </h3>
+
+                <p>
+
+                    View your financial summary,
+                    alerts and health score.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- ======================================
+     FINANCIAL TIPS
+     ====================================== -->
+
+<section class="tips-section">
+
+    <h2>
+        💡 Smart Financial Tips
+    </h2>
+
+    <p class="tips-subtitle">
+        Simple habits that can help you manage
+        your money better.
+    </p>
+
+
+    <div class="tips-grid">
+
+
+        <!-- TIP 1 -->
+
+        <div class="tip-card">
+
+            <div class="tip-icon">
+                💰
+            </div>
+
+            <h3>
+                Follow the 50/30/20 Rule
+            </h3>
+
+            <p>
+                Try to spend about 50% on needs,
+                30% on wants and 20% on savings.
+            </p>
+
+        </div>
+
+
+        <!-- TIP 2 -->
+
+        <div class="tip-card">
+
+            <div class="tip-icon">
+                🛒
+            </div>
+
+            <h3>
+                Control Unnecessary Spending
+            </h3>
+
+            <p>
+                Before buying something, ask
+                yourself whether you really need it.
+            </p>
+
+        </div>
+
+
+        <!-- TIP 3 -->
+
+        <div class="tip-card">
+
+            <div class="tip-icon">
+                🎯
+            </div>
+
+            <h3>
+                Set a Savings Goal
+            </h3>
+
+            <p>
+                Set a realistic monthly savings
+                target and track your progress.
+            </p>
+
+        </div>
+
+
+        <!-- TIP 4 -->
+
+        <div class="tip-card">
+
+            <div class="tip-icon">
+                📊
+            </div>
+
+            <h3>
+                Track Your Expenses
+            </h3>
+
+            <p>
+                Regularly check where your money
+                is going and identify areas to improve.
+            </p>
+
+        </div>
+
+
+        <!-- TIP 5 -->
+
+        <div class="tip-card">
+
+            <div class="tip-icon">
+                🚨
+            </div>
+
+            <h3>
+                Stay Within Your Budget
+            </h3>
+
+            <p>
+                Try to keep your spending within
+                your monthly budget.
+            </p>
+
+        </div>
+
+
+        <!-- TIP 6 -->
+
+        <div class="tip-card">
+
+            <div class="tip-icon">
+                🏦
+            </div>
+
+            <h3>
+                Build an Emergency Fund
+            </h3>
+
+            <p>
+                Keep some money aside for unexpected
+                expenses and emergencies.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+    <!-- ======================================
+         CALL TO ACTION
+         ====================================== -->
+
+    <section class="cta-section">
+
+
+        <h2>
+            Ready to Take Control of Your Finances?
+        </h2>
+
+
+        <p>
+
+            Start planning your monthly finances
+            today.
+
+        </p>
+
+
+        <a href="/budget">
+
+            <button class="primary-button">
+
+                🚀 Start Planning
+
+            </button>
+
+        </a>
+
+    </section>
+
+
+    <!-- ======================================
+         FOOTER
+         ====================================== -->
+
+    <footer class="home-footer">
+
+        <p>
+
+            © 2026 AI Financial Budget Planner
+
+        </p>
+
+        <p>
+
+            Simple • Smart • Beginner Friendly
+
+        </p>
+
+    </footer>
+
+
+</div>
+
+
+</body>
+
+</html>
